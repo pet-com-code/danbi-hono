@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "danbi-hono",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-02",
+  // 🚀 아래 플래그를 추가해야 node:crypto, node:fs 등의 모듈을 지원합니다.
+	// Cloudflare Workers에서 Node.js API를 사용하려면 별도의 호환성 설정도 고려
+	"compatibility_flags": ["nodejs_compat"],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "danbi",
+			"database_id": "f2d750fa-ee3a-4559-8ed3-e5472caf1312",
+			"migrations_dir": "./drizzle"
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
+  // "vars": {
+  //   "MY_VAR": "my-variable"
+  // },
+  // "kv_namespaces": [
+  //   {
+  //     "binding": "MY_KV_NAMESPACE",
+  //     "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  //   }
+  // ],
+  // "r2_buckets": [
+  //   {
+  //     "binding": "MY_BUCKET",
+  //     "bucket_name": "my-bucket"
+  //   }
+  // ],
+
+  // "ai": {
+  //   "binding": "AI"
+  // },
+  // "observability": {
+  //   "enabled": true,
+  //   "head_sampling_rate": 1
+  // }
+}
