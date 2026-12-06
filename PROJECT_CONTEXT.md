@@ -1,6 +1,6 @@
 # DanBi Hono 프로젝트 기록
 
-운영 환경 구성 순서는 [`DEPLOYMENT_PLAN.md`](./DEPLOYMENT_PLAN.md)에 있습니다. Cloudflare 계정·도메인·Resend 자격증명은 준비 또는 배포하지 않은 상태입니다.
+운영 환경 구성 순서는 [`DEPLOYMENT_PLAN.md`](./DEPLOYMENT_PLAN.md)에 있습니다. 2026-12-07 사용자 확인으로 Hono/Astro Worker가 각각 Workers.dev에 배포됐습니다. 원격 설정과 D1 migration 상태는 이 작업에서 확인하지 않았습니다.
 
 ## 목적과 경계
 

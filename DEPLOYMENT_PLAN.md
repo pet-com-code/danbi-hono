@@ -1,8 +1,19 @@
 # DanBi Cloudflare 운영 배포 계획
 
-작성: 2026-12-07 · 상태: 안내 초안, 실제 운영 리소스 생성/배포는 미실행
+작성: 2026-12-07 · 상태: Hono/Astro Worker 배포 완료(사용자 보고), 운영 설정 점검과 사용자 도메인 연결은 남음
 
 Astro와 Hono는 별도 GitHub 저장소와 Worker로 배포합니다. 권장 주소 형태는 프런트엔드 `https://<서비스도메인>`과 API `https://api.<서비스도메인>`입니다. 예시는 실제 보유 도메인에 맞춰 치환합니다.
+
+## 배포 현황 — 2026-12-07
+
+사용자가 Cloudflare에 두 Worker를 배포했다고 확인했습니다.
+
+- Astro 프런트엔드: `https://danbi-astro.pet-com-code.workers.dev`
+- Hono API: `https://danbi-hono.pet-com-code.workers.dev`
+- 현재는 Workers.dev 주소이며 별도 사용자 도메인 연결은 아직 보고되지 않았습니다.
+- 이 작업에서는 Cloudflare 응답을 직접 검증할 수 없어 URL의 실제 HTTP 상태, D1 remote migration 적용 여부, Worker variables/secrets, KV/Images 바인딩 상태는 미확인입니다.
+
+우선 Workers.dev 주소로 인증 흐름을 연결하려면 Hono Worker의 일반 변수 `BETTER_AUTH_URL=https://danbi-hono.pet-com-code.workers.dev`, `FRONTEND_ORIGIN=https://danbi-astro.pet-com-code.workers.dev`를 설정하고, Astro 빌드 변수 `PUBLIC_AUTH_API_URL=https://danbi-hono.pet-com-code.workers.dev`를 설정합니다. 가입/복구/검증 메일을 실제 사용자에게 보내려면 Hono의 `AUTH_EMAIL_MODE=resend`, `AUTH_EMAIL_FROM`과 secrets `BETTER_AUTH_SECRET`, `RESEND_API_KEY`도 필요합니다.
 
 ## 필요한 서비스와 설정
 
