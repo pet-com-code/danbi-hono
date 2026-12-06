@@ -1,0 +1,9 @@
+# Copy this file to .dev.vars and replace the secret with a random 32+ character value.
+BETTER_AUTH_SECRET=replace-with-a-random-secret-at-least-32-characters
+BETTER_AUTH_URL=http://localhost:8787
+FRONTEND_ORIGIN=http://localhost:4321
+AUTH_EMAIL_MODE=console
+# For real delivery: set AUTH_EMAIL_MODE=resend and add your Resend API key
+# and a sender address from a verified domain.
+RESEND_API_KEY=
+AUTH_EMAIL_FROM=
