@@ -105,3 +105,5 @@ npm run dev
 세션 보호 재사용 경로는 `src/middleware/require-auth.ts`이며, `GET /api/account/me`에서 사용합니다. 클라이언트에서도 보안 설정 페이지가 이 API로 로그인 상태를 확인합니다. 평문 인증정보를 출력하던 로컬 디버그 환경변수와 로그 루틴은 제거했습니다.
 
 메일은 현재 `.dev.vars`의 console 모드라 Wrangler 터미널에 출력됩니다. Resend 실발송 자격 증명/발신 주소는 아직 없습니다. 신규 가입 UI 노출은 checkout intent에 제한되어 있지만 실제 주문 검증은 주문 기능 구현 때 추가해야 합니다. SNS provider는 미설정입니다. 2026-12-07 Hono dry-run build 및 Astro build 통과; 실제 메일 발송과 OTP 전체 HTTP 왕복은 미검증입니다.
+
+2026-12-07 운영 CORS 수정: c.env.FRONTEND_ORIGIN은 Unicode 도메인 문자열로 제공될 수 있지만 브라우저 Origin은 IDNA 퓨니코드로 전송됩니다. CORS 비교 전에 new URL(value).origin으로 정규화하도록 src/index.ts를 수정했습니다. 운영 퓨니코드 Origin은 https://xn--555b57q.xn--mk1bu44c 입니다. Wrangler dry-run build 성공(로그 경로 EPERM 경고는 있었으나 Worker 번들 생성 및 종료 코드는 성공). 이제 main에 반영하고 Cloudflare 자동 배포 및 OPTIONS 응답을 확인합니다.
